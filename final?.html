@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pentru Delica 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a0a0f;--card:#26101a;--rose:#e8637a;--gold:#f0c070;--soft:#f5dde2;--muted:#8a5a65;--white:#fdf4f5}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(1px 1px at 15% 20%,rgba(240,192,112,.5) 0%,transparent 100%),radial-gradient(1px 1px at 40% 10%,rgba(248,200,200,.4) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 70% 30%,rgba(240,192,112,.4) 0%,transparent 100%),radial-gradient(1px 1px at 85% 15%,rgba(248,200,200,.5) 0%,transparent 100%),radial-gradient(1px 1px at 25% 55%,rgba(240,192,112,.3) 0%,transparent 100%);pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;width:min(460px,100%)}
+.step{display:none;flex-direction:column;align-items:center;gap:1.8rem}
+.step.active{display:flex}
+.header{text-align:center}
+.for-label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.name{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,10vw,3.8rem);color:var(--rose);line-height:1}
+.name span{color:var(--gold)}
+.step-q{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:var(--soft);text-align:center}
+.input-card{background:var(--card);border:1px solid rgba(232,99,122,.2);border-radius:18px;padding:1.4rem 1.6rem;width:100%;display:flex;flex-direction:column;gap:1.1rem}
+.input-row{display:flex;flex-direction:column;gap:.4rem}
+.input-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+input[type=date],input[type=time]{background:rgba(255,255,255,.05);border:1px solid rgba(232,99,122,.25);border-radius:10px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:1.1rem;padding:.6rem .9rem;outline:none;width:100%;transition:border-color .2s}
+input[type=date]:focus,input[type=time]:focus{border-color:var(--rose)}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{filter:invert(.7) sepia(1) saturate(2) hue-rotate(300deg);cursor:pointer}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;width:100%}
+.food-card{background:var(--card);border:1.5px solid rgba(232,99,122,.15);border-radius:16px;padding:1rem .5rem;cursor:pointer;text-align:center;transition:border-color .2s,background .2s,transform .15s;user-select:none}
+.food-card:hover{border-color:rgba(232,99,122,.4);transform:translateY(-2px)}
+.food-card.selected{border-color:var(--rose);background:rgba(232,99,122,.12)}
+.food-emoji{font-size:2rem;display:block;margin-bottom:.35rem}
+.food-name{font-size:.78rem;color:var(--soft);letter-spacing:.04em}
+.btn{background:linear-gradient(135deg,var(--rose),#c44060);color:#fff;border:none;border-radius:100px;padding:.85rem 2.5rem;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.06em;cursor:pointer;transition:opacity .2s,transform .1s;width:100%;max-width:280px}
+.btn:hover{opacity:.9}
+.btn:active{transform:scale(.97)}
+#step-final{text-align:center;gap:1.4rem}
+.hearts-anim{font-size:3rem;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.final-message{background:var(--card);border:1px solid rgba(232,99,122,.25);border-radius:20px;padding:1.8rem 1.6rem;line-height:1.8;width:100%}
+.final-message p{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--soft)}
+.final-message .highlight{color:var(--gold);font-style:italic}
+.final-food{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.5rem;font-size:.85rem;color:var(--muted)}
+.final-food-pill{background:rgba(232,99,122,.15);border:1px solid rgba(232,99,122,.3);border-radius:100px;padding:.3rem .9rem;color:var(--rose);font-size:.9rem}
+.dots{display:flex;gap:.5rem;justify-content:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background .3s,width .3s}
+.dot.active{background:var(--rose);width:18px;border-radius:3px}
+.reset-btn{background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:.3rem}
+.status-msg{font-size:.82rem;color:var(--muted);min-height:1.2em;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- STEP 1 -->
+  <div class="step active" id="step-1">
+    <div class="header">
+      <p class="for-label">pentru</p>
+      <h1 class="name">Delica <span>💕</span></h1>
+    </div>
+    <div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+    <p class="step-q">Când ne vedem?</p>
+    <div class="input-card">
+      <div class="input-row">
+        <span class="input-label">📅 Data</span>
+        <input type="date" id="dateInput" />
+      </div>
+      <div class="input-row">
+        <span class="input-label">⏰ Ora</span>
+        <input type="time" id="timeInput" />
+      </div>
+    </div>
+    <button class="btn" onclick="goStep2()">Continuă →</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="step-2">
+    <div class="header">
+      <p class="for-label">pentru</p>
+      <h1 class="name">Delica <span>💕</span></h1>
+    </div>
+    <div class="dots"><div class="dot"></div><div class="dot active"></div><div class="dot"></div></div>
+    <p class="step-q">Ce mâncăm în seara aia? 🍽️</p>
+    <div class="food-grid">
+      <div class="food-card" onclick="selectFood(this,'Pizza','🍕')"><span class="food-emoji">🍕</span><span class="food-name">Pizza</span></div>
+      <div class="food-card" onclick="selectFood(this,'Burger','🍔')"><span class="food-emoji">🍔</span><span class="food-name">Burger</span></div>
+      <div class="food-card" onclick="selectFood(this,'Sushi','🍣')"><span class="food-emoji">🍣</span><span class="food-name">Sushi</span></div>
+      <div class="food-card" onclick="selectFood(this,'Paste','🍝')"><span class="food-emoji">🍝</span><span class="food-name">Paste</span></div>
+      <div class="food-card" onclick="selectFood(this,'Kebab','🌯')"><span class="food-emoji">🌯</span><span class="food-name">Kebab</span></div>
+      <div class="food-card" onclick="selectFood(this,'Ramen','🍜')"><span class="food-emoji">🍜</span><span class="food-name">Ramen</span></div>
+    </div>
+    <button class="btn" onclick="goFinal()">Gata! 💖</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step" id="step-final">
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot active"></div></div>
+    <div class="hearts-anim">💗🌹💗</div>
+    <div class="final-message">
+      <p>Mulțumesc iubirica mea, la <span class="highlight" id="finalTime">—</span> o să fiu la tine. 🥰🌹✨💕</p>
+    </div>
+    <div class="final-food">
+      <span>Mâncăm:</span>
+      <span class="final-food-pill" id="finalFood">—</span>
+      <span id="finalFoodEmoji"></span>
+    </div>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem" id="finalDate"></div>
+    <p class="status-msg" id="statusMsg">Se trimite... 💌</p>
+    <button class="reset-btn" onclick="reset()">schimbă alegerile</button>
+  </div>
+
+</div>
+<script>
+  const BOT_TOKEN = '8865380548:AAGjPMq5hTX14fQ8ItHb9QJshy1WXfhJLM8';
+  const CHAT_ID = '8970566019';
+  let chosenFood = null, chosenFoodEmoji = null;
+
+  function show(id) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function selectFood(el, food, emoji) {
+    document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    chosenFood = food; chosenFoodEmoji = emoji;
+  }
+
+  function goStep2() {
+    if (!document.getElementById('dateInput').value || !document.getElementById('timeInput').value) {
+      alert('Alege data și ora mai întâi! 💕'); return;
+    }
+    show('step-2');
+  }
+
+  function formatDate(val) {
+    if (!val) return '—';
+    const [y, m, day] = val.split('-');
+    const months = ['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+    return `${parseInt(day)} ${months[parseInt(m)-1]} ${y}`;
+  }
+
+  async function goFinal() {
+    if (!chosenFood) { alert('Alege și mâncarea! 🍽️'); return; }
+    const timeVal = document.getElementById('timeInput').value;
+    const dateVal = document.getElementById('dateInput').value;
+
+    document.getElementById('finalTime').textContent = timeVal;
+    document.getElementById('finalFood').textContent = chosenFood;
+    document.getElementById('finalFoodEmoji').textContent = chosenFoodEmoji;
+    document.getElementById('finalDate').textContent = '📅 ' + formatDate(dateVal);
+    show('step-final');
+
+    const statusEl = document.getElementById('statusMsg');
+    statusEl.textContent = 'Se trimite... 💌';
+
+    const text = `💕 Delica a completat!\n\n📅 Data: ${formatDate(dateVal)}\n⏰ Ora: ${timeVal}\n🍽️ Mâncare: ${chosenFoodEmoji} ${chosenFood}`;
+
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: CHAT_ID, text })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        statusEl.textContent = '✅ Trimis! El știe deja 😊';
+      } else {
+        statusEl.textContent = '⚠️ Eroare: ' + data.description;
+      }
+    } catch(e) {
+      statusEl.textContent = '⚠️ Eroare la trimitere.';
+    }
+  }
+
+  function reset() {
+    chosenFood = null; chosenFoodEmoji = null;
+    document.getElementById('dateInput').value = '';
+    document.getElementById('timeInput').value = '';
+    document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+    show('step-1');
+  }
+</script>
+</body>
+</html>
